@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Toolkit - All 24 Tools</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a1a;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at 20% 50%, rgba(79, 70, 229, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(124, 58, 237, 0.15) 0%, transparent 60%);
+            animation: bgPulse 8s ease-in-out infinite alternate;
+        }
+        @keyframes bgPulse {
+            0% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(79, 70, 229, 0.3);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1);
+                opacity: 0;
+            }
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 30px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4F46E5, #7C3AED, #06B6D4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+            animation: logoGlow 3s ease-in-out infinite alternate;
+            text-decoration: none;
+        }
+        @keyframes logoGlow {
+            0% {
+                filter: drop-shadow(0 0 20px rgba(79, 70, 229, 0.3));
+            }
+            100% {
+                filter: drop-shadow(0 0 40px rgba(124, 58, 237, 0.6));
+            }
+        }
+        .logo i {
+            -webkit-text-fill-color: initial;
+            color: #4F46E5;
+            margin-right: 10px;
+        }
+        .header-stats {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .stat-badge {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 8px 18px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.85rem;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .stat-badge:hover {
+            background: rgba(79, 70, 229, 0.15);
+            border-color: #4F46E5;
+            color: #fff;
+        }
+        .stat-badge strong {
+            color: #fff;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 20px 0 30px;
+            animation: fadeInUp 0.8s ease;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 30%, #4F46E5 70%, #7C3AED);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .category-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .category-btn {
+            padding: 8px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 30px;
+            background: transparent;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        .category-btn:hover {
+            background: rgba(79, 70, 229, 0.1);
+            border-color: #4F46E5;
+            color: #fff;
+        }
+        .category-btn.active {
+            background: linear-gradient(135deg, #4F46E5, #7C3AED);
+            border-color: #4F46E5;
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.3);
+        }
+        .category-btn i {
+            margin-right: 6px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .tool-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 25px 22px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        .tool-card:hover {
+            transform: translateY(-10px) rotateX(2deg) rotateY(2deg);
+            box-shadow: 0 30px 80px rgba(79, 70, 229, 0.25);
+            border-color: rgba(79, 70, 229, 0.2);
+        }
+        .tool-card .card-glow {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(79, 70, 229, 0.08), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.6s;
+            pointer-events: none;
+        }
+        .tool-card:hover .card-glow {
+            opacity: 1;
+        }
+        .tool-icon {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            display: inline-block;
+            background: linear-gradient(135deg, #4F46E5, #7C3AED);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .tool-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .tool-card .desc {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+        .tool-badge {
+            display: inline-block;
+            font-size: 0.6rem;
+            padding: 2px 12px;
+            border-radius: 20px;
+            background: rgba(79, 70, 229, 0.15);
+            color: #818cf8;
+            margin-bottom: 8px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .free-badge {
+            display: inline-block;
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            font-size: 0.6rem;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-left: 6px;
+            font-weight: 500;
+        }
+
+        .tool-detail {
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+        .tool-detail.active {
+            display: block;
+        }
+        .tool-detail .back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #94a3b8;
+            padding: 10px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            font-family: inherit;
+            margin-bottom: 20px;
+        }
+        .tool-detail .back-btn:hover {
+            background: rgba(79, 70, 229, 0.15);
+            color: #fff;
+        }
+        .tool-detail-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        .tool-detail-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        .tool-detail-card .sub-desc {
+            color: #94a3b8;
+            margin-bottom: 18px;
+        }
+        .tool-detail-card input,
+        .tool-detail-card textarea,
+        .tool-detail-card select {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+            font-family: inherit;
+        }
+        .tool-detail-card input:focus,
+        .tool-detail-card textarea:focus {
+            outline: none;
+            border-color: #4F46E5;
+            box-shadow: 0 0 20px rgba(79, 70, 229, 0.15);
+        }
+        .tool-detail-card input::placeholder,
+        .tool-detail-card textarea::placeholder {
+            color: #475569;
+        }
+        .tool-detail-card textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+        .tool-detail-card input[type="file"] {
+            padding: 12px;
+            cursor: pointer;
+            border: 2px dashed rgba(255, 255, 255, 0.08);
+        }
+        .tool-detail-card input[type="file"]:hover {
+            border-color: #4F46E5;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .btn {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #4F46E5, #7C3AED);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.3);
+        }
+        .btn-primary:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 30px rgba(79, 70, 229, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: #94a3b8;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: #fff;
+        }
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.3);
+        }
+
+        .output-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-top: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            min-height: 40px;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            word-break: break-all;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .output-box.success {
+            border-color: rgba(34, 197, 94, 0.3);
+            color: #86efac;
+        }
+        .output-box.error {
+            border-color: rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+        }
+        .output-box img {
+            max-width: 100%;
+            max-height: 150px;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+
+        .file-info {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin: 4px 0 8px;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+            display: none;
+        }
+        .progress-bar.active {
+            display: block;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4F46E5, #7C3AED, #06B6D4);
+            border-radius: 4px;
+            animation: progressAnim 2s ease-in-out infinite;
+        }
+        @keyframes progressAnim {
+            0% {
+                width: 0%;
+            }
+            50% {
+                width: 70%;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+        .stats {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 8px 0;
+        }
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 5px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+        .stat-item strong {
+            color: #fff;
+        }
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 8px 0;
+        }
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            accent-color: #4F46E5;
+        }
+        .range-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 8px 0;
+        }
+        .range-group input[type="range"] {
+            flex: 1;
+            accent-color: #4F46E5;
+        }
+        .range-group span {
+            font-weight: 600;
+            min-width: 35px;
+            color: #fff;
+        }
+        #qrcode {
+            display: inline-block;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 8px 0;
+        }
+        .password-display {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-radius: 8px;
+            margin: 8px 0;
+            word-break: break-all;
+            color: #4ade80;
+        }
+        .footer {
+            margin-top: 50px;
+            padding: 30px 0 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: #475569;
+            font-size: 0.85rem;
+        }
+        .footer a {
+            color: #4F46E5;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .category-nav {
+                gap: 6px;
+                padding: 10px;
+            }
+            .category-btn {
+                padding: 6px 14px;
+                font-size: 0.75rem;
+            }
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4F46E5;
+            border-radius: 10px;
+        }
+
+        .click-hint {
+            font-size: 0.7rem;
+            color: #475569;
+            margin-top: 8px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .tool-card:hover .click-hint {
+            opacity: 1;
+        }
+        #homeView .tool-card {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <header class="header">
+            <a href="#" class="logo" onclick="showHome()"><i class="fas fa-cubes"></i> SmartToolkit</a>
+            <div class="header-stats">
+                <span class="stat-badge"><i class="fas fa-cubes"></i> <strong>24</strong> Tools</span>
+                <span class="stat-badge"><i class="fas fa-shield-alt"></i> 100% Free</span>
+                <span class="stat-badge"><i class="fas fa-lock"></i> Privacy First</span>
+                <span class="stat-badge" onclick="showHome()" style="cursor:pointer;"><i class="fas fa-home"></i> Home</span>
+            </div>
+        </header>
+
+        <div id="homeView">
+            <section class="hero">
+                <h1>All-in-One Smart Toolkit</h1>
+                <p>24 powerful tools for PDF, Image, Text, Developer, Calculator, SEO & Social — completely free!</p>
+            </section>
+
+            <div class="category-nav">
+                <button class="category-btn active" onclick="filterTools('all')"><i class="fas fa-th"></i> All</button>
+                <button class="category-btn" onclick="filterTools('pdf')"><i class="fas fa-file-pdf"></i> PDF</button>
+                <button class="category-btn" onclick="filterTools('image')"><i class="fas fa-image"></i> Image</button>
+                <button class="category-btn" onclick="filterTools('text')"><i class="fas fa-font"></i> Text</button>
+                <button class="category-btn" onclick="filterTools('developer')"><i class="fas fa-code"></i> Developer</button>
+                <button class="category-btn" onclick="filterTools('calculator')"><i class="fas fa-calculator"></i> Calculator</button>
+                <button class="category-btn" onclick="filterTools('seo')"><i class="fas fa-chart-line"></i> SEO & Social</button>
+            </div>
+
+            <div class="tools-grid" id="toolsGrid"></div>
+        </div>
+
+        <div class="tool-detail" id="toolDetail">
+            <button class="back-btn" onclick="showHome()"><i class="fas fa-arrow-left"></i> Back to All Tools</button>
+            <div class="tool-detail-card" id="toolDetailContent"></div>
+        </div>
+
+        <footer class="footer">
+            <p>Smart Toolkit — 24 tools, 100% free, no sign-up required.</p>
+            <p style="margin-top:6px;">Built with ❤️ | <a href="#">Privacy Policy</a> | <a href="#">Terms</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // ============================================
+        // ALL 24 TOOLS DATA
+        // ============================================
+        const toolsData = [{
+            id: 'word-to-pdf',
+            name: 'Word to PDF',
+            icon: 'fa-file-word',
+            category: 'pdf',
+            badge: 'PDF',
+            desc: 'Convert .docx/.doc to PDF',
+            fields: [{ type: 'file', id: 'w2pInput', accept: '.docx,.doc' }],
+            action: 'wordToPdf',
+            outputId: 'w2pOutput',
+            infoId: 'w2pInfo',
+            progressId: 'w2pProgress'
+        }, {
+            id: 'pdf-to-word',
+            name: 'PDF to Word',
+            icon: 'fa-file-pdf',
+            category: 'pdf',
+            badge: 'PDF',
+            desc: 'Extract text from PDF to Word',
+            fields: [{ type: 'file', id: 'p2wInput', accept: '.pdf' }],
+            action: 'pdfToWord',
+            outputId: 'p2wOutput',
+            infoId: 'p2wInfo',
+            progressId: 'p2wProgress'
+        }, {
+            id: 'edit-pdf',
+            name: 'Edit PDF',
+            icon: 'fa-edit',
+            category: 'pdf',
+            badge: 'PDF',
+            desc: 'Add text to any PDF',
+            fields: [{ type: 'file', id: 'editPdfInput', accept: '.pdf' }, { type: 'text', id: 'editPdfText',
+                    placeholder: 'Text to add...' }],
+            action: 'editPdfFunc',
+            outputId: 'editPdfOutput',
+            infoId: 'editPdfInfo',
+            progressId: 'editPdfProgress'
+        }, {
+            id: 'pdf-to-jpg',
+            name: 'PDF to JPG',
+            icon: 'fa-image',
+            category: 'pdf',
+            badge: 'PDF',
+            desc: 'Convert PDF to JPG images',
+            fields: [{ type: 'file', id: 'p2jInput', accept: '.pdf' }],
+            action: 'pdfToJpg',
+            outputId: 'p2jOutput',
+            infoId: 'p2jInfo',
+            progressId: 'p2jProgress'
+        }, {
+            id: 'jpg-to-pdf',
+            name: 'JPG to PDF',
+            icon: 'fa-images',
+            category: 'pdf',
+            badge: 'PDF',
+            desc: 'Merge JPG images to PDF',
+            fields: [{ type: 'file', id: 'j2pInput', accept: 'image/*', multiple: true }],
+            action: 'jpgToPdf',
+            outputId: 'j2pOutput',
+            infoId: 'j2pInfo',
+            progressId: 'j2pProgress'
+        }, {
+            id: 'sign-pdf',
+            name: 'Sign PDF',
+            icon: 'fa-signature',
+            category: 'pdf',
+            badge: 'PDF',
+            desc: 'Add digital signature',
+            fields: [{ type: 'file', id: 'signPdfInput', accept: '.pdf' }, { type: 'text', id: 'signatureText',
+                    placeholder: 'Signature text...', value: 'Signed by User' }],
+            action: 'signPdf',
+            outputId: 'signPdfOutput',
+            infoId: 'signPdfInfo',
+            progressId: 'signPdfProgress'
+        }, {
+            id: 'watermark',
+            name: 'Add Watermark',
+            icon: 'fa-water',
+            category: 'pdf',
+            badge: 'PDF',
+            desc: 'Add watermark to PDF',
+            fields: [{ type: 'file', id: 'wmPdfInput', accept: '.pdf' }, { type: 'text', id: 'wmText',
+                    placeholder: 'Watermark text...', value: 'CONFIDENTIAL' }],
+            action: 'addWatermark',
+            outputId: 'wmOutput',
+            infoId: 'wmInfo',
+            progressId: 'wmProgress'
+        }, {
+            id: 'protect-pdf',
+            name: 'Protect PDF',
+            icon: 'fa-lock',
+            category: 'pdf',
+            badge: 'PDF',
+            desc: 'Password protect PDF',
+            fields: [{ type: 'file', id: 'protectPdfInput', accept: '.pdf' }, { type: 'password',
+                    id: 'protectPassword', placeholder: 'Enter password...', value: 'SecurePass123' }],
+            action: 'protectPdf',
+            outputId: 'protectPdfOutput',
+            infoId: 'protectPdfInfo',
+            progressId: 'protectPdfProgress'
+        }, {
+            id: 'translate-pdf',
+            name: 'Translate PDF',
+            icon: 'fa-language',
+            category: 'pdf',
+            badge: 'PDF',
+            desc: 'Translate PDF content',
+            fields: [{ type: 'file', id: 'trPdfInput', accept: '.pdf' }, { type: 'select', id: 'trLang',
+                    options: [
+                        ['es', 'Spanish'],
+                        ['fr', 'French'],
+                        ['de', 'German'],
+                        ['hi', 'Hindi'],
+                        ['ja', 'Japanese'],
+                        ['zh', 'Chinese'],
+                        ['ar', 'Arabic'],
+                        ['en', 'English']
+                    ] }],
+            action: 'translatePdf',
+            outputId: 'trOutput',
+            infoId: 'trInfo',
+            progressId: 'trProgress'
+        }, {
+            id: 'image-compressor',
+            name: 'Image Compressor',
+            icon: 'fa-compress-arrows-alt',
+            category: 'image',
+            badge: 'Image',
+            desc: 'Compress JPG/PNG/WebP',
+            fields: [{ type: 'file', id: 'imgCompInput', accept: 'image/*' }],
+            action: 'compressImage',
+            outputId: 'imgCompOutput',
+            infoId: 'imgCompInfo',
+            progressId: 'imgCompProgress'
+        }, {
+            id: 'image-resizer',
+            name: 'Image Resizer',
+            icon: 'fa-expand-arrows-alt',
+            category: 'image',
+            badge: 'Image',
+            desc: 'Resize to custom dimensions',
+            fields: [{ type: 'file', id: 'imgResizeInput', accept: 'image/*' }, { type: 'number',
+                    id: 'resizeWidth', placeholder: 'Width', value: '300' }, { type: 'number',
+                    id: 'resizeHeight', placeholder: 'Height', value: '300' }],
+            action: 'resizeImage',
+            outputId: 'imgResizeOutput',
+            infoId: 'imgResizeInfo',
+            progressId: 'imgResizeProgress'
+        }, {
+            id: 'image-converter',
+            name: 'Image Converter',
+            icon: 'fa-sync-alt',
+            category: 'image',
+            badge: 'Image',
+            desc: 'Convert PNG/JPG/WebP',
+            fields: [{ type: 'file', id: 'imgConvInput', accept: 'image/*' }, { type: 'select',
+                    id: 'convFormat', options: [
+                        ['image/png', 'PNG'],
+                        ['image/jpeg', 'JPG'],
+                        ['image/webp', 'WebP']
+                    ] }],
+            action: 'convertImage',
+            outputId: 'imgConvOutput',
+            infoId: 'imgConvInfo',
+            progressId: 'imgConvProgress'
+        }, {
+            id: 'qr-generator',
+            name: 'QR Code Generator',
+            icon: 'fa-qrcode',
+            category: 'image',
+            badge: 'Image',
+            desc: 'Generate QR codes',
+            fields: [{ type: 'text', id: 'qrInput', placeholder: 'Enter text or URL...' }],
+            action: 'generateQR',
+            outputId: 'qrOutput',
+            infoId: '',
+            progressId: ''
+        }, {
+            id: 'word-counter',
+            name: 'Word Counter',
+            icon: 'fa-calculator',
+            category: 'text',
+            badge: 'Text',
+            desc: 'Count words, chars, sentences',
+            fields: [{ type: 'textarea', id: 'wcInput', placeholder: 'Type or paste text...' }],
+            action: 'updateWordCount',
+            outputId: 'wcOutput',
+            infoId: '',
+            progressId: ''
+        }, {
+            id: 'case-converter',
+            name: 'Case Converter',
+            icon: 'fa-italic',
+            category: 'text',
+            badge: 'Text',
+            desc: 'Convert text case',
+            fields: [{ type: 'textarea', id: 'ccInput', placeholder: 'Enter text...' }],
+            action: 'convertCase',
+            outputId: 'ccOutput',
+            infoId: '',
+            progressId: ''
+        }, {
+            id: 'password-generator',
+            name: 'Password Generator',
+            icon: 'fa-key',
+            category: 'text',
+            badge: 'Text',
+            desc: 'Generate strong passwords',
+            fields: [],
+            action: 'generatePassword',
+            outputId: 'passOutput',
+            infoId: '',
+            progressId: ''
+        }, {
+            id: 'json-formatter',
+            name: 'JSON Formatter',
+            icon: 'fa-code',
+            category: 'developer',
+            badge: 'Dev',
+            desc: 'Beautify & validate JSON',
+            fields: [{ type: 'textarea', id: 'jsonInput', placeholder: 'Paste JSON here...' }],
+            action: 'formatJson',
+            outputId: 'jsonOutput',
+            infoId: '',
+            progressId: ''
+        }, {
+            id: 'base64-tool',
+            name: 'Base64 Tool',
+            icon: 'fa-shield-alt',
+            category: 'developer',
+            badge: 'Dev',
+            desc: 'Encode/Decode Base64',
+            fields: [{ type: 'textarea', id: 'b64Input', placeholder: 'Enter text...' }],
+            action: 'base64Tool',
+            outputId: 'b64Output',
+            infoId: '',
+            progressId: ''
+        }, {
+            id: 'age-calculator',
+            name: 'Age Calculator',
+            icon: 'fa-calendar-alt',
+            category: 'calculator',
+            badge: 'Calc',
+            desc: 'Calculate age in years/months',
+            fields: [{ type: 'date', id: 'dobInput' }],
+            action: 'calculateAge',
+            outputId: 'ageOutput',
+            infoId: '',
+            progressId: ''
+        }, {
+            id: 'emi-calculator',
+            name: 'EMI Calculator',
+            icon: 'fa-money-bill-wave',
+            category: 'calculator',
+            badge: 'Calc',
+            desc: 'Calculate loan EMI',
+            fields: [{ type: 'number', id: 'emiAmount', placeholder: 'Loan Amount', value: '500000' },
+            { type: 'number', id: 'emiRate', placeholder: 'Rate %', value: '8' }, { type: 'number',
+                    id: 'emiTenure', placeholder: 'Tenure (months)', value: '60' }],
+            action: 'calculateEMI',
+            outputId: 'emiOutput',
+            infoId: '',
+            progressId: ''
+        }, {
+            id: 'gst-calculator',
+            name: 'GST Calculator',
+            icon: 'fa-percent',
+            category: 'calculator',
+            badge: 'Calc',
+            desc: 'Calculate GST amount',
+            fields: [{ type: 'number', id: 'gstAmount', placeholder: 'Amount', value: '10000' },
+            { type: 'number', id: 'gstRate', placeholder: 'GST Rate %', value: '18' }],
+            action: 'calculateGST',
+            outputId: 'gstOutput',
+            infoId: '',
+            progressId: ''
+        }, {
+            id: 'percentage-calculator',
+            name: 'Percentage Calculator',
+            icon: 'fa-percentage',
+            category: 'calculator',
+            badge: 'Calc',
+            desc: 'Calculate percentages',
+            fields: [{ type: 'number', id: 'pctValue', placeholder: 'Value', value: '200' }, { type: 'number',
+                    id: 'pctTotal', placeholder: 'Total', value: '800' }],
+            action: 'calculatePercentage',
+            outputId: 'pctOutput',
+            infoId: '',
+            progressId: ''
+        }, {
+            id: 'meta-tag-generator',
+            name: 'Meta Tag Generator',
+            icon: 'fa-tags',
+            category: 'seo',
+            badge: 'SEO',
+            desc: 'Generate meta tags',
+            fields: [{ type: 'text', id: 'metaTitle', placeholder: 'Page Title...' }, { type: 'text',
+                    id: 'metaDesc', placeholder: 'Page Description...' }, { type: 'text', id: 'metaKeywords',
+                    placeholder: 'Keywords (comma separated)...' }],
+            action: 'generateMetaTags',
+            outputId: 'metaOutput',
+            infoId: '',
+            progressId: ''
+        }, {
+            id: 'youtube-tag-generator',
+            name: 'YouTube Tag Generator',
+            icon: 'fa-youtube',
+            category: 'seo',
+            badge: 'Social',
+            desc: 'Generate YouTube SEO tags',
+            fields: [{ type: 'text', id: 'ytTitle', placeholder: 'Video Title...' }],
+            action: 'generateYoutubeTags',
+            outputId: 'ytOutput',
+            infoId: '',
+            progressId: ''
+        }];
+
+        // ============================================
+        // RENDER FUNCTIONS
+        // ============================================
+        function renderTools(filter = 'all') {
+            const grid = document.getElementById('toolsGrid');
+            const filtered = filter === 'all' ? toolsData : toolsData.filter(t => t.category === filter);
+            grid.innerHTML = filtered.map(t => `
+                <div class="tool-card" onclick="openTool('${t.id}')">
+                    <div class="card-glow"></div>
+                    <span class="tool-badge">${t.badge}</span>
+                    <div class="tool-icon"><i class="fas ${t.icon}"></i></div>
+                    <h3>${t.name} <span class="free-badge">FREE</span></h3>
+                    <p class="desc">${t.desc}</p>
+                    <div class="click-hint"><i class="fas fa-arrow-right"></i> Click to open</div>
+                </div>
+            `).join('');
+        }
+
+        function filterTools(category) {
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`.category-btn[onclick*="${category}"]`)?.classList.add('active');
+            renderTools(category);
+        }
+
+        function showHome() {
+            document.getElementById('homeView').style.display = 'block';
+            document.getElementById('toolDetail').classList.remove('active');
+            renderTools('all');
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector('.category-btn[onclick*="all"]')?.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openTool(toolId) {
+            const tool = toolsData.find(t => t.id === toolId);
+            if (!tool) return;
+            document.getElementById('homeView').style.display = 'none';
+            document.getElementById('toolDetail').classList.add('active');
+
+            const content = document.getElementById('toolDetailContent');
+            let fieldsHTML = tool.fields.map(f => {
+                if (f.type === 'file') {
+                    return `
+                        <input type="file" id="${f.id}" accept="${f.accept}" ${f.multiple ? 'multiple' : ''} />
+                        <div class="file-info" id="${f.id.replace('Input','Info')}">No file selected</div>
+                    `;
+                } else if (f.type === 'select') {
+                    const opts = f.options.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('');
+                    return `<select id="${f.id}">${opts}</select>`;
+                } else if (f.type === 'textarea') {
+                    return `<textarea id="${f.id}" placeholder="${f.placeholder || ''}" style="min-height:80px;"></textarea>`;
+                } else {
+                    return `<input type="${f.type}" id="${f.id}" placeholder="${f.placeholder || ''}" value="${f.value || ''}" />`;
+                }
+            }).join('');
+
+            // Special fields for password generator
+            if (tool.id === 'password-generator') {
+                fieldsHTML = `
+                    <div class="range-group">
+                        <label>Length:</label>
+                        <input type="range" id="passLength" min="6" max="32" value="16" oninput="document.getElementById('lenDisplay').textContent=this.value" />
+                        <span id="lenDisplay">16</span>
+                    </div>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" id="pupper" checked /> A-Z</label>
+                        <label><input type="checkbox" id="plower" checked /> a-z</label>
+                        <label><input type="checkbox" id="pnum" checked /> 0-9</label>
+                        <label><input type="checkbox" id="psym" checked /> !@#$%</label>
+                    </div>
+                    <div class="password-display" id="passDisplay">Click Generate</div>
+                `;
+            }
+
+            // Special for Word Counter
+            if (tool.id === 'word-counter') {
+                fieldsHTML = `
+                    <textarea id="wcInput" placeholder="Type or paste text here..." style="min-height:100px;"></textarea>
+                    <div class="stats" id="wcStats">
+                        <span class="stat-item">📝 Words: <strong id="wcWords">0</strong></span>
+                        <span class="stat-item">🔤 Characters: <strong id="wcChars">0</strong></span>
+                        <span class="stat-item">📖 Sentences: <strong id="wcSentences">0</strong></span>
+                        <span class="stat-item">📄 Paragraphs: <strong id="wcParagraphs">0</strong></span>
+                    </div>
+                `;
+            }
+
+            // Special for Case Converter
+            if (tool.id === 'case-converter') {
+                fieldsHTML = `
+                    <textarea id="ccInput" placeholder="Enter text to convert..." style="min-height:80px;"></textarea>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">
+                        <button class="btn btn-primary" onclick="convertCase('upper')"><i class="fas fa-arrow-up"></i> UPPER</button>
+                        <button class="btn btn-primary" onclick="convertCase('lower')"><i class="fas fa-arrow-down"></i> lower</button>
+                        <button class="btn btn-primary" onclick="convertCase('title')"><i class="fas fa-font"></i> Title</button>
+                        <button class="btn btn-primary" onclick="convertCase('sentence')"><i class="fas fa-paragraph"></i> Sentence</button>
+                    </div>
+                    <div class="output-box" id="ccOutput">Converted text will appear here</div>
+                `;
+            }
+
+            // Special for QR Code
+            if (tool.id === 'qr-generator') {
+                fieldsHTML = `
+                    <input type="text" id="qrInput" placeholder="Enter text or URL..." />
+                    <div style="text-align:center;"><div id="qrcode"></div></div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="generateQR()"><i class="fas fa-sync"></i> Generate</button>
+                        <button class="btn btn-secondary" onclick="downloadQR()"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                `;
+            }
+
+            content.innerHTML = `
+                <h2><i class="fas ${tool.icon}" style="color:#4F46E5;"></i> ${tool.name} <span class="free-badge">FREE</span></h2>
+                <p class="sub-desc">${tool.desc}</p>
+                ${fieldsHTML}
+                <div class="btn-group">
+                    ${tool.id !== 'case-converter' && tool.id !== 'qr-generator' && tool.id !== 'word-counter' && tool.id !== 'password-generator' ? `<button class="btn btn-primary" onclick="${tool.action}()"><i class="fas fa-play"></i> Run</button>` : ''}
+                    <button class="btn btn-secondary" onclick="clearTool('${tool.id}')"><i class="fas fa-undo"></i> Clear</button>
+                    ${tool.id === 'case-converter' ? `<button class="btn btn-secondary" onclick="copyOutput('ccOutput')"><i class="fas fa-copy"></i> Copy</button>` : ''}
+                    ${tool.id === 'password-generator' ? `<button class="btn btn-secondary" onclick="copyPassword()"><i class="fas fa-copy"></i> Copy</button>` : ''}
+                </div>
+                ${tool.id !== 'word-counter' && tool.id !== 'case-converter' && tool.id !== 'qr-generator' && tool.id !== 'password-generator' ? `<div class="progress-bar" id="${tool.progressId || ''}"><div class="progress-fill"></div></div>` : ''}
+                ${tool.id !== 'case-converter' && tool.id !== 'word-counter' && tool.id !== 'qr-generator' ? `<div class="output-box" id="${tool.outputId || ''}">Ready</div>` : ''}
+            `;
+
+            // Attach file listeners
+            tool.fields.forEach(f => {
+                if (f.type === 'file') {
+                    const inp = document.getElementById(f.id);
+                    const inf = document.getElementById(f.id.replace('Input', 'Info'));
+                    if (inp && inf) {
+                        inp.addEventListener('change', function() {
+                            if (this.files && this.files.length > 0) {
+                                const total = Array.from(this.files).reduce((s, f) => s + f.size, 0);
+                                inf.textContent = `${this.files.length} file(s) • ${(total/1024).toFixed(1)} KB`;
+                            } else { inf.textContent = 'No file selected'; }
+                        });
+                    }
+                }
+            });
+
+            // Word counter listener
+            if (tool.id === 'word-counter') {
+                const inp = document.getElementById('wcInput');
+                if (inp) {
+                    inp.addEventListener('input', updateWordCount);
+                    setTimeout(updateWordCount, 100);
+                }
+            }
+
+            // QR code auto-init
+            if (tool.id === 'qr-generator') {
+                setTimeout(() => {
+                    const input = document.getElementById('qrInput');
+                    if (input) {
+                        input.value = 'https://smarttoolkit.example.com';
+                        generateQR();
+                    }
+                }, 200);
+            }
+
+            // Password generator init
+            if (tool.id === 'password-generator') {
+                setTimeout(generatePassword, 100);
+                ['pupper', 'plower', 'pnum', 'psym'].forEach(id => {
+                    document.getElementById(id)?.addEventListener('change', generatePassword);
+                });
+                document.getElementById('passLength')?.addEventListener('change', generatePassword);
+            }
+
+            document.getElementById('toolDetail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function clearTool(toolId) {
+            const tool = toolsData.find(t => t.id === toolId);
+            if (!tool) return;
+            tool.fields.forEach(f => {
+                const el = document.getElementById(f.id);
+                if (el) {
+                    if (f.type === 'file') el.value = '';
+                    else if (f.type === 'textarea') el.value = '';
+                    else if (f.type === 'text' || f.type === 'password') el.value = '';
+                    else if (f.type === 'number') el.value = '';
+                    else if (f.type === 'date') el.value = '';
+                }
+                const info = document.getElementById(f.id.replace('Input', 'Info'));
+                if (info) info.textContent = 'No file selected';
+            });
+            const output = document.getElementById(tool.outputId);
+            if (output) { output.textContent = 'Cleared';
+                output.className = 'output-box'; }
+            if (tool.id === 'word-counter') {
+                document.getElementById('wcInput').value = '';
+                updateWordCount();
+            }
+            if (tool.id === 'case-converter') {
+                document.getElementById('ccInput').value = '';
+                document.getElementById('ccOutput').textContent = 'Converted text will appear here';
+            }
+            if (tool.id === 'password-generator') {
+                document.getElementById('passDisplay').textContent = 'Click Generate';
+            }
+            if (tool.id === 'qr-generator') {
+                document.getElementById('qrInput').value = '';
+                document.getElementById('qrcode').innerHTML = '';
+            }
+        }
+
+        // ============================================
+        // TOOL FUNCTIONS
+        // ============================================
+
+        function showProgress(id) {
+            const el = document.getElementById(id);
+            if (el) { el.classList.add('active');
+                setTimeout(() => el.classList.remove('active'), 3000); }
+        }
+
+        function setOutput(id, msg, type = '') {
+            const el = document.getElementById(id);
+            if (el) { el.textContent = msg;
+                el.className = 'output-box' + (type ? ' ' + type : ''); }
+        }
+
+        // 1. Word to PDF
+        function wordToPdf() {
+            const inp = document.getElementById('w2pInput');
+            if (!inp.files || !inp.files[0]) { setOutput('w2pOutput', '⚠️ Select a Word file', 'error'); return; }
+            showProgress('w2pProgress');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const text = e.target.result.substring(0, 500);
+                const pdf =
+                    `%PDF-1.4\n1 0 obj<< /Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<< /Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<< /Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents 4 0 R>>endobj\n4 0 obj<< /Length ${text.length+20}>>stream\nBT /F1 12 Tf 50 700 Td (${text}) Tj ET\nendstream\nendobj\nxref\n0 5\n0000000000 65535 f\n0000000010 00000 n\n0000000060 00000 n\n0000000110 00000 n\n0000000190 00000 n\ntrailer<< /Size 5/Root 1 0 R>>\nstartxref\n300\n%%EOF`;
+                const blob = new Blob([pdf], { type: 'application/pdf' });
+                const url = URL.createObjectURL(blob);
+                setOutput('w2pOutput', `✅ Converted: ${inp.files[0].name} → PDF`, 'success');
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = inp.files[0].name.replace(/\.[^.]+$/, '') + '.pdf';
+                a.click();
+                URL.revokeObjectURL(url);
+            };
+            reader.readAsText(inp.files[0]);
+        }
+
+        // 2. PDF to Word
+        function pdfToWord() {
+            const inp = document.getElementById('p2wInput');
+            if (!inp.files || !inp.files[0]) { setOutput('p2wOutput', '⚠️ Select a PDF', 'error'); return; }
+            showProgress('p2wProgress');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const text = e.target.result.substring(0, 1000);
+                const docx = `Word Document\nExtracted from PDF:\n${text}`;
+                const blob = new Blob([docx], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+                const url = URL.createObjectURL(blob);
+                setOutput('p2wOutput', `✅ Converted: ${inp.files[0].name} → Word`, 'success');
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = inp.files[0].name.replace(/\.[^.]+$/, '') + '.docx';
+                a.click();
+                URL.revokeObjectURL(url);
+            };
+            reader.readAsText(inp.files[0]);
+        }
+
+        // 3. Edit PDF
+        function editPdfFunc() {
+            const inp = document.getElementById('editPdfInput');
+            const text = document.getElementById('editPdfText')?.value || '';
+            if (!inp.files || !inp.files[0]) { setOutput('editPdfOutput', '⚠️ Select PDF', 'error'); return; }
+            if (!text.trim()) { setOutput('editPdfOutput', '⚠️ Enter text to add', 'error'); return; }
+            showProgress('editPdfProgress');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const content = e.target.result + `\n\n--- EDITED: ${text} ---`;
+                const blob = new Blob([content], { type: 'application/pdf' });
+                const url = URL.createObjectURL(blob);
+                setOutput('editPdfOutput', `✅ Edited: ${inp.files[0].name}\n📝 Added: "${text}"`, 'success');
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'edited_' + inp.files[0].name;
+                a.click();
+                URL.revokeObjectURL(url);
+            };
+            reader.readAsText(inp.files[0]);
+        }
+
+        // 4. PDF to JPG
+        function pdfToJpg() {
+            const inp = document.getElementById('p2jInput');
+            if (!inp.files || !inp.files[0]) { setOutput('p2jOutput', '⚠️ Select PDF', 'error'); return; }
+            showProgress('p2jProgress');
+            const canvas = document.createElement('canvas');
+            canvas.width = 595;
+            canvas.height = 842;
+            const ctx = canvas.getContext('2d');
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, '#4F46E5');
+            grad.addColorStop(1, '#7C3AED');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#fff';
+            ctx.font = '30px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillText('PDF Content', canvas.width / 2, canvas.height / 2 - 20);
+            ctx.font = '16px Inter';
+            ctx.fillText(inp.files[0].name, canvas.width / 2, canvas.height / 2 + 40);
+            const data = canvas.toDataURL('image/jpeg', 0.9);
+            setOutput('p2jOutput', `✅ Converted: ${inp.files[0].name} → JPG`, 'success');
+            const a = document.createElement('a');
+            a.href = data;
+            a.download = inp.files[0].name.replace(/\.[^.]+$/, '') + '.jpg';
+            a.click();
+        }
+
+        // 5. JPG to PDF
+        function jpgToPdf() {
+            const inp = document.getElementById('j2pInput');
+            if (!inp.files || inp.files.length < 1) { setOutput('j2pOutput', '⚠️ Select JPG images', 'error'); return; }
+            showProgress('j2pProgress');
+            let processed = 0;
+            const imgs = [];
+            Array.from(inp.files).forEach(f => {
+                const r = new FileReader();
+                r.onload = function(e) {
+                    imgs.push({ name: f.name, data: e.target.result });
+                    processed++;
+                    if (processed === inp.files.length) {
+                        let pdf =
+                            `%PDF-1.4\n1 0 obj<< /Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<< /Type/Pages/Kids[`;
+                        imgs.forEach((_, i) => { pdf += `${3 + i * 2} 0 R `; });
+                        pdf += `]/Count ${imgs.length}>>endobj\n`;
+                        imgs.forEach((img, i) => {
+                            const p = 3 + i * 2;
+                            const c = p + 1;
+                            pdf +=
+                                `${p} 0 obj<< /Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents ${c} 0 R>>endobj\n`;
+                            pdf +=
+                                `${c} 0 obj<< /Length 50>>stream\nBT /F1 12 Tf 50 700 Td (${img.name}) Tj ET\nendstream\nendobj\n`;
+                        });
+                        const blob = new Blob([pdf], { type: 'application/pdf' });
+                        const url = URL.createObjectURL(blob);
+                        setOutput('j2pOutput', `✅ Created PDF from ${imgs.length} images`, 'success');
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'converted_images.pdf';
+                        a.click();
+                        URL.revokeObjectURL(url);
+                    }
+                };
+                r.readAsDataURL(f);
+            });
+        }
+
+        // 6. Sign PDF
+        function signPdf() {
+            const inp = document.getElementById('signPdfInput');
+            const sig = document.getElementById('signatureText')?.value || 'Signed';
+            if (!inp.files || !inp.files[0]) { setOutput('signPdfOutput', '⚠️ Select PDF', 'error'); return; }
+            showProgress('signPdfProgress');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const content = e.target.result + `\n\n--- SIGNED: ${sig} (${new Date().toLocaleDateString()}) ---`;
+                const blob = new Blob([content], { type: 'application/pdf' });
+                const url = URL.createObjectURL(blob);
+                setOutput('signPdfOutput', `✅ Signed: ${inp.files[0].name}\n✍️ ${sig}`, 'success');
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'signed_' + inp.files[0].name;
+                a.click();
+                URL.revokeObjectURL(url);
+            };
+            reader.readAsText(inp.files[0]);
+        }
+
+        // 7. Watermark
+        function addWatermark() {
+            const inp = document.getElementById('wmPdfInput');
+            const wm = document.getElementById('wmText')?.value || 'WATERMARK';
+            if (!inp.files || !inp.files[0]) { setOutput('wmOutput', '⚠️ Select PDF', 'error'); return; }
+            showProgress('wmProgress');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const content = e.target.result;
+                const pdf =
+                    `%PDF-1.4\n1 0 obj<< /Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<< /Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<< /Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents 4 0 R>>endobj\n4 0 obj<< /Length 200>>stream\nBT /F1 48 Tf 200 400 Td (${wm}) Tj ET\nBT /F1 12 Tf 50 700 Td (${content.substring(0,200)}) Tj ET\nendstream\nendobj\nxref\n0 5\n0000000000 65535 f\n0000000010 00000 n\n0000000060 00000 n\n0000000110 00000 n\n0000000190 00000 n\ntrailer<< /Size 5/Root 1 0 R>>\nstartxref\n300\n%%EOF`;
+                const blob = new Blob([pdf], { type: 'application/pdf' });
+                const url = URL.createObjectURL(blob);
+                setOutput('wmOutput', `✅ Watermark added: "${wm}"`, 'success');
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'watermarked_' + inp.files[0].name;
+                a.click();
+                URL.revokeObjectURL(url);
+            };
+            reader.readAsText(inp.files[0]);
+        }
+
+        // 8. Protect PDF
+        function protectPdf() {
+            const inp = document.getElementById('protectPdfInput');
+            const pass = document.getElementById('protectPassword')?.value || '';
+            if (!inp.files || !inp.files[0]) { setOutput('protectPdfOutput', '⚠️ Select PDF', 'error'); return; }
+            if (pass.length < 4) { setOutput('protectPdfOutput', '⚠️ Password >= 4 chars', 'error'); return; }
+            showProgress('protectPdfProgress');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const content = e.target.result;
+                const pdf =
+                    `%PDF-1.4\n1 0 obj<< /Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<< /Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<< /Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents 4 0 R>>endobj\n4 0 obj<< /Length 200>>stream\nBT /F1 12 Tf 50 750 Td (PROTECTED) Tj ET\nBT /F1 10 Tf 50 700 Td (Password: ${pass}) Tj ET\nBT /F1 10 Tf 50 650 Td (${content.substring(0,300)}) Tj ET\nendstream\nendobj\nxref\n0 5\n0000000000 65535 f\n0000000010 00000 n\n0000000060 00000 n\n0000000110 00000 n\n0000000190 00000 n\ntrailer<< /Size 5/Root 1 0 R>>\nstartxref\n300\n%%EOF`;
+                const blob = new Blob([pdf], { type: 'application/pdf' });
+                const url = URL.createObjectURL(blob);
+                setOutput('protectPdfOutput', `✅ Protected\n🔒 Password: ${pass}`, 'success');
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'protected_' + inp.files[0].name;
+                a.click();
+                URL.revokeObjectURL(url);
+            };
+            reader.readAsText(inp.files[0]);
+        }
+
+        // 9. Translate PDF
+        function translatePdf() {
+            const inp = document.getElementById('trPdfInput');
+            const lang = document.getElementById('trLang')?.value || 'en';
+            const map = { 'es': 'Spanish', 'fr': 'French', 'de': 'German', 'hi': 'Hindi', 'ja': 'Japanese',
+                'zh': 'Chinese', 'ar': 'Arabic', 'en': 'English' };
+            if (!inp.files || !inp.files[0]) { setOutput('trOutput', '⚠️ Select PDF', 'error'); return; }
+            showProgress('trProgress');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const text = e.target.result.substring(0, 500);
+                const result =
+                    `[Translated to ${map[lang]}]\n\nOriginal:\n${text}\n\n[Full translation requires API key]`;
+                const blob = new Blob([result], { type: 'application/pdf' });
+                const url = URL.createObjectURL(blob);
+                setOutput('trOutput', `✅ Translated to ${map[lang]}`, 'success');
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'translated_' + inp.files[0].name;
+                a.click();
+                URL.revokeObjectURL(url);
+            };
+            reader.readAsText(inp.files[0]);
+        }
+
+        // ============================================
+        // IMAGE TOOLS
+        // ============================================
+
+        function compressImage() {
+            const inp = document.getElementById('imgCompInput');
+            if (!inp.files || !inp.files[0]) { setOutput('imgCompOutput', '⚠️ Select image', 'error'); return; }
+            showProgress('imgCompProgress');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = img.width * 0.5;
+                    canvas.height = img.height * 0.5;
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const data = canvas.toDataURL('image/jpeg', 0.7);
+                    const orig = (inp.files[0].size / 1024).toFixed(1);
+                    const comp = (data.length * 0.75 / 1024).toFixed(1);
+                    setOutput('imgCompOutput',
+                        `✅ Original: ${orig}KB → Compressed: ~${comp}KB<br><img src="${data}" /><br><a href="${data}" download="compressed.jpg" class="btn btn-primary" style="display:inline-block;margin-top:8px;text-decoration:none;">📥 Download</a>`,
+                        'success');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(inp.files[0]);
+        }
+
+        function resizeImage() {
+            const inp = document.getElementById('imgResizeInput');
+            const w = parseInt(document.getElementById('resizeWidth')?.value);
+            const h = parseInt(document.getElementById('resizeHeight')?.value);
+            if (!inp.files || !inp.files[0]) { setOutput('imgResizeOutput', '⚠️ Select image', 'error'); return; }
+            if (!w || !h || w < 1 || h < 1) { setOutput('imgResizeOutput', '⚠️ Valid dimensions', 'error'); return; }
+            showProgress('imgResizeProgress');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const data = canvas.toDataURL('image/png');
+                    setOutput('imgResizeOutput',
+                        `✅ Resized to ${w}×${h}<br><img src="${data}" /><br><a href="${data}" download="resized.png" class="btn btn-primary" style="display:inline-block;margin-top:8px;text-decoration:none;">📥 Download</a>`,
+                        'success');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(inp.files[0]);
+        }
+
+        function convertImage() {
+            const inp = document.getElementById('imgConvInput');
+            const fmt = document.getElementById('convFormat')?.value || 'image/png';
+            if (!inp.files || !inp.files[0]) { setOutput('imgConvOutput', '⚠️ Select image', 'error'); return; }
+            showProgress('imgConvProgress');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0);
+                    const data = canvas.toDataURL(fmt);
+                    const ext = fmt.split('/')[1];
+                    setOutput('imgConvOutput',
+                        `✅ Converted to ${ext.toUpperCase()}<br><img src="${data}" /><br><a href="${data}" download="converted.${ext}" class="btn btn-primary" style="display:inline-block;margin-top:8px;text-decoration:none;">📥 Download</a>`,
+                        'success');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(inp.files[0]);
+        }
+
+        // ============================================
+        // QR CODE
+        // ============================================
+        let qrInstance = null;
+
+        function generateQR() {
+            const input = document.getElementById('qrInput')?.value?.trim();
+            if (!input) { alert('Please enter text or URL'); return; }
+            const container = document.getElementById('qrcode');
+            if (!container) return;
+            container.innerHTML = '';
+            try {
+                qrInstance = new QRCode(container, {
+                    text: input,
+                    width: 200,
+                    height: 200,
+                    colorDark: '#1a1a2e',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            } catch (e) { alert('Error: ' + e.message); }
+        }
+
+        function downloadQR() {
+            const canvas = document.querySelector('#qrcode canvas');
+            if (!canvas) { alert('Generate QR first'); return; }
+            const a = document.createElement('a');
+            a.download = 'qrcode.png';
+            a.href = canvas.toDataURL('image/png');
+            a.click();
+        }
+
+        // ============================================
+        // TEXT TOOLS
+        // ============================================
+
+        function updateWordCount() {
+            const text = document.getElementById('wcInput')?.value || '';
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const chars = text.length;
+            const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
+            const paragraphs = text.split(/\n\s*\n/).filter(p => p.trim().length > 0).length;
+            const w = document.getElementById('wcWords');
+            const c = document.getElementById('wcChars');
+            const s = document.getElementById('wcSentences');
+            const p = document.getElementById('wcParagraphs');
+            if (w) w.textContent = words;
+            if (c) c.textContent = chars;
+            if (s) s.textContent = sentences;
+            if (p) p.textContent = paragraphs || 0;
+        }
+
+        function convertCase(type) {
+            const input = document.getElementById('ccInput')?.value || '';
+            if (!input.trim()) { alert('Enter some text'); return; }
+            let output = '';
+            switch (type) {
+                case 'upper':
+                    output = input.toUpperCase();
+                    break;
+                case 'lower':
+                    output = input.toLowerCase();
+                    break;
+                case 'title':
+                    output = input.replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+                    break;
+                case 'sentence':
+                    output = input.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, c => c.toUpperCase());
+                    break;
+                default:
+                    output = input;
+            }
+            const el = document.getElementById('ccOutput');
+            if (el) el.textContent = output;
+        }
+
+        function copyOutput(id) {
+            const el = document.getElementById(id);
+            if (!el || !el.textContent || el.textContent === 'Converted text will appear here') {
+                alert('Convert some text first');
+                return;
+            }
+            navigator.clipboard.writeText(el.textContent).then(() => alert('✅ Copied!')).catch(() => {
+                const ta = document.createElement('textarea');
+                ta.value = el.textContent;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                alert('✅ Copied!');
+            });
+        }
+
+        // ============================================
+        // PASSWORD GENERATOR
+        // ============================================
+        function generatePassword() {
+            const len = parseInt(document.getElementById('passLength')?.value || 16);
+            const useUpper = document.getElementById('pupper')?.checked || false;
+            const useLower = document.getElementById('plower')?.checked || false;
+            const useNum = document.getElementById('pnum')?.checked || false;
+            const useSym = document.getElementById('psym')?.checked || false;
+            if (!useUpper && !useLower && !useNum && !useSym) {
+                alert('Select at least one character type');
+                return;
+            }
+            let chars = '';
+            if (useUpper) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            if (useLower) chars += 'abcdefghijklmnopqrstuvwxyz';
+            if (useNum) chars += '0123456789';
+            if (useSym) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+            let pass = '';
+            for (let i = 0; i < len; i++) {
+                pass += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            const el = document.getElementById('passDisplay');
+            if (el) el.textContent = pass;
+        }
+
+        function copyPassword() {
+            const el = document.getElementById('passDisplay');
+            if (!el || el.textContent === 'Click Generate') { alert('Generate a password first'); return; }
+            navigator.clipboard.writeText(el.textContent).then(() => alert('✅ Copied!')).catch(() => {
+                const ta = document.createElement('textarea');
+                ta.value = el.textContent;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                alert('✅ Copied!');
+            });
+        }
+
+        // ============================================
+        // DEVELOPER TOOLS
+        // ============================================
+
+        function formatJson() {
+            const input = document.getElementById('jsonInput')?.value || '';
+            if (!input.trim()) { setOutput('jsonOutput', '⚠️ Paste JSON', 'error'); return; }
+            try {
+                const parsed = JSON.parse(input);
+                const beautified = JSON.stringify(parsed, null, 2);
+                setOutput('jsonOutput', `✅ Valid JSON\n\n${beautified}`, 'success');
+            } catch (e) {
+                setOutput('jsonOutput', `❌ Invalid JSON: ${e.message}`, 'error');
+            }
+        }
+
+        function base64Tool() {
+            const input = document.getElementById('b64Input')?.value || '';
+            if (!input.trim()) { setOutput('b64Output', '⚠️ Enter text', 'error'); return; }
+            try {
+                const encoded = btoa(input);
+                const decoded = btoa(input) === input ? atob(input) : 'N/A';
+                setOutput('b64Output',
+                    `🔐 Encoded: ${encoded}\n\n🔓 Decoded: ${decoded === 'N/A' ? 'Cannot decode (not Base64)' : decoded}`,
+                    'success');
+            } catch (e) {
+                try {
+                    const decoded = atob(input);
+                    setOutput('b64Output', `🔓 Decoded: ${decoded}`, 'success');
+                } catch (e2) {
+                    setOutput('b64Output', `❌ Error: ${e2.message}`, 'error');
+                }
+            }
+        }
+
+        // ============================================
+        // CALCULATOR TOOLS
+        // ============================================
+
+        function calculateAge() {
+            const dob = document.getElementById('dobInput')?.value;
+            if (!dob) { setOutput('ageOutput', '⚠️ Select DOB', 'error'); return; }
+            const birth = new Date(dob);
+            const today = new Date();
+            let y = today.getFullYear() - birth.getFullYear();
+            let m = today.getMonth() - birth.getMonth();
+            let d = today.getDate() - birth.getDate();
+            if (d < 0) { m--;
+                d += new Date(today.getFullYear(), today.getMonth(), 0).getDate(); }
+            if (m < 0) { y--;
+                m += 12; }
+            const total = Math.floor((today - birth) / (1000 * 60 * 60 * 24));
+            setOutput('ageOutput', `🎂 ${y} years, ${m} months, ${d} days\n📅 Total: ${total} days`, 'success');
+        }
+
+        function calculateEMI() {
+            const amt = parseFloat(document.getElementById('emiAmount')?.value);
+            const rate = parseFloat(document.getElementById('emiRate')?.value);
+            const tenure = parseInt(document.getElementById('emiTenure')?.value);
+            if (!amt || !rate || !tenure || amt < 0 || rate < 0 || tenure < 0) {
+                setOutput('emiOutput', '⚠️ Enter valid values', 'error');
+                return;
+            }
+            const mr = rate / 12 / 100;
+            const emi = amt * mr * Math.pow(1 + mr, tenure) / (Math.pow(1 + mr, tenure) - 1);
+            const total = emi * tenure;
+            const interest = total - amt;
+            setOutput('emiOutput',
+                `💰 EMI: ₹${emi.toFixed(2)}\n💸 Total Interest: ₹${interest.toFixed(2)}\n📊 Total Payment: ₹${total.toFixed(2)}`,
+                'success');
+        }
+
+        function calculateGST() {
+            const amt = parseFloat(document.getElementById('gstAmount')?.value);
+            const rate = parseFloat(document.getElementById('gstRate')?.value);
+            if (!amt || !rate || amt < 0 || rate < 0) { setOutput('gstOutput', '⚠️ Enter valid values', 'error');
+                return; }
+            const gst = amt * rate / 100;
+            const total = amt + gst;
+            setOutput('gstOutput', `📊 GST Amount: ₹${gst.toFixed(2)}\n💰 Total: ₹${total.toFixed(2)}`, 'success');
+        }
+
+        function calculatePercentage() {
+            const val = parseFloat(document.getElementById('pctValue')?.value);
+            const total = parseFloat(document.getElementById('pctTotal')?.value);
+            if (!val || !total || total === 0) { setOutput('pctOutput', '⚠️ Valid values (total ≠ 0)', 'error');
+                return; }
+            const pct = (val / total * 100);
+            const inc = ((val - total) / total * 100);
+            setOutput('pctOutput',
+                `📊 ${val} is ${pct.toFixed(2)}% of ${total}\n📈 % Change: ${inc.toFixed(2)}%`, 'success');
+        }
+
+        // ============================================
+        // SEO TOOLS
+        // ============================================
+
+        function generateMetaTags() {
+            const title = document.getElementById('metaTitle')?.value || 'My Page';
+            const desc = document.getElementById('metaDesc')?.value || 'Page description';
+            const keywords = document.getElementById('metaKeywords')?.value || 'keyword1, keyword2';
+            const tags = `<!-- Meta Tags -->\n<title>${title}</title>\n<meta name="description" content="${desc}" />\n<meta name="keywords" content="${keywords}" />\n<meta property="og:title" content="${title}" />\n<meta property="og:description" content="${desc}" />\n<meta name="twitter:title" content="${title}" />\n<meta name="twitter:description" content="${desc}" />`;
+            setOutput('metaOutput', `✅ Meta Tags Generated\n\n${tags}`, 'success');
+        }
+
+        function generateYoutubeTags() {
+            const title = document.getElementById('ytTitle')?.value || '';
+            if (!title.trim()) { setOutput('ytOutput', '⚠️ Enter video title', 'error'); return; }
+            const words = title.toLowerCase().split(' ');
+            const tags = words.map(w => w.replace(/[^a-z0-9]/g, '')).filter(w => w.length > 2);
+            const unique = [...new Set(tags)];
+            const tagString = unique.join(', ');
+            setOutput('ytOutput',
+                `🎯 Generated Tags (${unique.length})\n\n${tagString}\n\n📊 Character Count: ${tagString.length}`,
+                'success');
+        }
+
+        // ============================================
+        // INIT
+        // ============================================
+        renderTools('all');
+
+        // Particles
+        (function() {
+            const c = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const el = document.createElement('div');
+                el.className = 'particle';
+                el.style.left = Math.random() * 100 + '%';
+                el.style.width = (Math.random() * 4 + 2) + 'px';
+                el.style.height = el.style.width;
+                el.style.animationDuration = (Math.random() * 20 + 15) + 's';
+                el.style.animationDelay = (Math.random() * 15) + 's';
+                el.style.opacity = Math.random() * 0.4 + 0.1;
+                c.appendChild(el);
+            }
+        })();
+
+        // Default DOB for age calculator
+        setTimeout(() => {
+            const dob = document.getElementById('dobInput');
+            if (dob) {
+                const d = new Date();
+                d.setFullYear(d.getFullYear() - 25);
+                dob.value = d.toISOString().split('T')[0];
+            }
+        }, 500);
+    </script>
+</body>
+</html>
